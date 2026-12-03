@@ -164,9 +164,9 @@ def main():
 
     # ---------- 3. 内部锚点 ----------
     print("\n[3] 系统内部锚点（决定方案能不能直接套用）")
-    pkgs = sh("pm list packages app.lawnchair com.mumu.store")
+    # 注意：pm list packages 只接受一个 filter，逐个查才准（用 pm path 判断包是否真实存在）
     for p in ANCHOR_PKGS:
-        if f"package:{p}" in pkgs:
+        if "package:" in sh(f"pm path {p}"):
             ok(f"包存在 {p}")
         else:
             warn(f"包缺失 {p} —— 该版本桌面/广告来源可能改名，需要重新定位")
@@ -177,6 +177,18 @@ def main():
         warn(f"广告组件缺失: {', '.join(missing)}（版本差异，需重新核对组件名）")
     else:
         ok("5 个广告组件全部存在，可直接 pm disable")
+
+        # 进一步区分"存在但未禁用"和"已禁用"
+        disabled_block = re.search(r"disabledComponents:(.*?)(?:\n\s*\n|\n\s*\w+:)", dump, re.S)
+        block = disabled_block.group(1) if disabled_block else ""
+        still_on = [c.split("/")[-1] for c in ANCHOR_COMPONENTS if c.split("/")[-1] not in block]
+        if not still_on:
+            ok("5 个广告组件均处于已禁用状态（去广告生效中）")
+        else:
+            info(f"组件存在但未禁用: {', '.join(still_on)} —— 需要执行清理")
+        pkg_enabled = re.search(r"User 0:.*?enabled=(\d+)", dump, re.S)
+        if pkg_enabled:
+            info(f"com.mumu.store 主包 enabled={pkg_enabled.group(1)}（0=启用；3=disabled-user）")
 
     uid = sh("id -u")
     if uid == "0":

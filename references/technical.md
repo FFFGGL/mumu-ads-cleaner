@@ -77,8 +77,23 @@ com.mumu.store/.widget.receiver.WidgetOperateReceiver
 - VIP 账号使用另一套资源，需自行搜索替换
 - **模拟器更新会覆盖 rcc 文件，需备份改好的文件并在更新后重新替换**
 
-## 5. 其它实用信息
+## 4.5 版本兼容性实测记录
 
+| MuMu 版本 | Android | 结果 | 说明 |
+|-----------|---------|------|------|
+| 6.4.6 | — | 原帖完成 | 作者教程基线 |
+| 6.5.3 | — | 原帖验证 | |
+| 6.6.4 | — | 社区反馈有效 | 有用户反映游戏中心消失属预期 |
+| 6.8.10.0 | 15 | 实机通过 | 全流程验证；桌面库 `launcher_4_7_6_1.db` |
+| 6.8.17.0 | 15 (SDK 35) | 升级后复检通过 | 包名 / 5 个组件 / 属性 / ksud / 模块全部一致；桌面库变为 `launcher_7_4_6.db` |
+
+**换机器或版本升级后的第一步永远是 `python scripts/preflight.py`**，它会逐项核对下面这些锚点：
+桌面包名 `app.lawnchair`、广告来源包 `com.mumu.store`、5 个广告组件、`nemud.player_engine` 属性、
+`launcher*.db` 数据库、`/data/adb/ksud` 是否存在、shell 是否 root。
+
+已知结论：6.4.6 → 6.8.17 跨越多个大版本，锚点未变；唯一变化是桌面数据库文件名（已用通配容错）。
+
+## 5. 其它实用信息
 - MuMu 离线安装包按组件下载接口：`https://api.mumu.nie.netease.com/api/v2/download/nx`
 - 模拟器自带命令行：`nx_main\mumu-cli.exe`、`nx_main\adb.exe`
   - `mumu-cli.exe sh -v 0 -c '<shell 命令>'` 可直接对第 0 台设备执行 shell，无需先 `adb connect`
