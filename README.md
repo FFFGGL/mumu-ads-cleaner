@@ -1,6 +1,6 @@
 # mumu-ads-cleaner
 
-一个 [WorkBuddy](https://www.workbuddy.cn) / Claude 风格的 Skill：在 Windows 上通过 ADB 与 PowerShell 去除
+在 Windows 上通过 ADB 与 PowerShell 去除
 **MuMu 模拟器**（网易 MuMu Player / MuMuNxDevice）的开屏广告与桌面广告，并可选美化冷启动画面。
 
 技术内容整理自吾爱破解原帖《[原创工具] MuMu模拟器去广告+美化》（[thread-2121262](https://www.52pojie.cn/thread-2121262-1-1.html)，
