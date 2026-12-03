@@ -140,6 +140,8 @@ powershell -ExecutionPolicy Bypass -File "...\scripts\restore_mumu.ps1" -BackupD
 
 | 文件 | 作用 |
 |------|------|
+| `scripts/preflight.py` | **只读兼容性预检**：换机器 / 版本升级后先跑它，核对 7 个锚点是否仍成立 |
+| `scripts/clean_mumu.py` | 纯 Python 主流程（不依赖 shell 脚本引擎），优先走 `mumu-cli`，可自动装模块 |
 | `scripts/lib_mumu.ps1` | 公共函数：安装目录/adb/Android 版本/端口探测、连接、root、定位 launcher 数据库 |
 | `scripts/detect_mumu.ps1` | 只读环境探测，输出诊断信息 |
 | `scripts/block_startup_ad.ps1` | 开屏广告：`imageManager.json` 只读（`-Undo` 取消） |

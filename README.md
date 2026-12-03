@@ -20,13 +20,25 @@
 
 ## 安装
 
-把整个目录放到 WorkBuddy 用户级 skills 目录即可：
+三种方式，任选其一：
+
+**① 导入 zip（分发给别人最方便）**
+
+`mumu-ads-cleaner.zip` 顶层就是 `mumu-ads-cleaner/` 目录，解压后放到：
 
 ```
-%USERPROFILE%\.workbuddy\skills\mumu-ads-cleaner\
+%USERPROFILE%\.workbuddy\skills\
 ```
 
-或项目级：`<项目>\.workbuddy\skills\mumu-ads-cleaner\`。
+最终路径为 `%USERPROFILE%\.workbuddy\skills\mumu-ads-cleaner\SKILL.md`。重启 WorkBuddy 或新开会话生效。
+
+**② git clone（便于跟随更新）**
+
+```bash
+git clone https://github.com/FFFGGL/mumu-ads-cleaner.git ~/.workbuddy/skills/mumu-ads-cleaner
+```
+
+**③ 项目级安装**：放到 `<项目>\.workbuddy\skills\mumu-ads-cleaner\`，只在该项目生效。
 
 ## 快速开始
 

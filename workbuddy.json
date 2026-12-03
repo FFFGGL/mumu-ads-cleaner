@@ -1,0 +1,21 @@
+{
+  "display_name": "MuMu 广告清理",
+  "display_name_en": "MuMu Ads Cleaner",
+  "description_zh": "去除 MuMu 模拟器的开屏广告与桌面广告（顶部搜索推广栏、广告轮播、每日新发现、游戏中心图标），支持一键回滚，可生成 KernelSU/Magisk 模块开机自动生效。",
+  "description_en": "Remove MuMu emulator startup and launcher ads (search promo bar, banner widget, daily discovery, game center), with rollback and a KernelSU/Magisk module generator.",
+  "version": "1.1.0",
+  "author": "FFFGGL",
+  "homepage": "https://github.com/FFFGGL/mumu-ads-cleaner",
+  "license": "MIT",
+  "tags": ["MuMu", "adb", "模拟器", "去广告", "Android", "KernelSU", "Magisk"],
+  "examples_zh": [
+    "MuMu 模拟器怎么去广告",
+    "把 MuMu 桌面的游戏中心和每日发现去掉",
+    "模拟器开屏广告怎么屏蔽",
+    "把去广告的改动改回去"
+  ],
+  "examples_en": [
+    "Remove ads from MuMu emulator",
+    "Hide the game center icon on MuMu launcher"
+  ]
+}
